@@ -3,214 +3,739 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برنامج تسيير جمعيات الماء الصالح للشرب — GestionEau</title>
-<meta name="description" content="برنامج حاسوب وتطبيق هاتف لتسيير جمعيات توزيع الماء الصالح للشرب. جرّبوه 30 يومًا مجانًا. Logiciel de gestion des associations d'eau potable.">
-<meta property="og:title" content="GestionEau — برنامج تسيير جمعيات الماء الصالح للشرب">
-<meta property="og:description" content="الفاتورة تُحسب وحدها، ووصل الأداء على واتساب فورًا. جرّبوه 30 يومًا مجانًا.">
-<meta property="og:image" content="media/poster.jpg">
+<title>دواري — للماء الصالح للشرب</title>
+<meta name="description" content="برنامج حاسوب وتطبيق هاتف لتسيير جمعيات الماء الصالح للشرب: القراءات، والفواتير بالأشطر، والأداءات، والوصل على واتساب، والتقارير. جرّبوه 30 يومًا مجانًا.">
+<meta name="theme-color" content="#0f2c4c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دواري — سيّروا جمعية الماء بلا دفاتر">
+<meta property="og:description" content="العون يُدخل المؤشر، الفاتورة تُحسب وحدها، والوصل يصل المنخرط على واتساب. جرّبوه 30 يومًا مجانًا.">
+<meta property="og:image" content="https://abid327.github.io/gestioneau/media/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="دواري">
+<link rel="icon" type="image/png" href="media/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="media/icons/apple-touch-icon.png">
+<link rel="preload" href="media/fonts/noto-sans-arabic-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --navy: #123457; --blue: #3F7FC1; --green: #2E8B57; --gold: #F2C94C; --wa: #25D366; --bg: #F3F6F9;
-          --card: #FFFFFF; --text: #1C2B3A; --muted: #57677A; --line: #D8E2E9; }
+  /* الخطّ: Noto Sans Arabic (رخصة OFL — media/fonts/OFL.txt)، من الموقع نفسه — لا خطوط ولا مكتبات خارجية تتعقّب الزائر */
+  @font-face { font-family: "GE"; font-weight: 400; font-display: swap; src: url(media/fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: "GE"; font-weight: 700; font-display: swap; src: url(media/fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: "GE"; font-weight: 800; font-display: swap; src: url(media/fonts/noto-sans-arabic-arabic-800-normal.woff2) format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: "GE"; font-weight: 400; font-display: swap; src: url(media/fonts/noto-sans-arabic-latin-400-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "GE"; font-weight: 700; font-display: swap; src: url(media/fonts/noto-sans-arabic-latin-700-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "GE"; font-weight: 800; font-display: swap; src: url(media/fonts/noto-sans-arabic-latin-800-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+  :root {
+    --navy: #0f2c4c; --navy2: #163d66; --blue: #2f7fd0; --sky: #e8f2fc; --green: #23a065; --green2: #1b8a55;
+    --gold: #f5c542; --wa: #25d366; --bg: #f5f8fb; --card: #ffffff; --text: #16263a; --muted: #5b6b7f; --line: #dfe7ef;
+    --radius: 18px; --shadow: 0 18px 40px rgba(15, 44, 76, .12); --shadow-sm: 0 6px 18px rgba(15, 44, 76, .08);
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.75;
-         font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans", Arial, sans-serif; }
-  header { background: var(--navy); color: #fff; padding: 36px 16px 34px; text-align: center; }
-  header svg { width: 64px; height: 64px; }
-  header h1 { margin: 10px 0 4px; font-size: 1.55rem; line-height: 1.4; }
-  header p { margin: 0; color: #C9D8E8; }
-  .offer { display: inline-block; margin: 18px 0 6px; background: var(--gold); color: #0d2747; font-weight: 800;
-           font-size: 1.15rem; border-radius: 999px; padding: 6px 22px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700;
-         border-radius: 12px; padding: 10px 20px; font-size: 1rem; }
-  .btn svg { width: 22px; height: 22px; }
-  .btn-wa { background: var(--wa); color: #fff; }
-  .btn-mail { background: #fff; color: var(--navy); }
-  main { max-width: 820px; margin: 0 auto; padding: 20px 16px 40px; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-            padding: 20px 22px; margin: 18px 0; }
-  h2 { color: var(--navy); font-size: 1.2rem; margin: 0 0 10px; }
-  ul { margin: 0; padding-inline-start: 1.3em; }
-  li { margin: 4px 0; }
-  .note { color: var(--muted); font-size: .95rem; }
-  code { background: #EEF3F7; border-radius: 4px; padding: 1px 5px; direction: ltr; unicode-bidi: isolate;
-         overflow-wrap: anywhere; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.8; font-size: 17px;
+         font-family: "GE", "Segoe UI", Tahoma, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; height: auto; display: block; }        /* بلا تمطيط: الارتفاع يتبع العرض */
   a { color: var(--blue); }
-  .fr { direction: ltr; text-align: left; }
-  .lang { display: inline-block; font-size: .8rem; color: var(--muted); border: 1px solid var(--line);
-          border-radius: 999px; padding: 1px 10px; margin-bottom: 8px; }
-  .video { text-align: center; }
-  .video video { width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 16px; background: #0a2140;
-                 box-shadow: 0 10px 28px rgba(18, 52, 87, .25); }
-  .checks { list-style: none; padding: 0; display: grid; gap: 10px; }
-  .checks li { display: flex; align-items: center; gap: 12px; margin: 0; background: #F6F9FB;
-               border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
-  .checks li::before { content: "✓"; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--green);
-                       color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
-  .wa-float { position: fixed; bottom: 18px; left: 18px; width: 58px; height: 58px; border-radius: 50%;
-              background: var(--wa); box-shadow: 0 8px 22px rgba(0,0,0,.25); display: flex; align-items: center;
-              justify-content: center; z-index: 10; }
-  .wa-float svg { width: 32px; height: 32px; }
-  .btn-dl { background: var(--green); color: #fff; }
-  .terms { margin: 0 0 14px; }
-  .consent { display: flex; align-items: flex-start; gap: 10px; background: #F6F9FB; border: 1px solid var(--line);
-             border-radius: 12px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
-  .consent input { width: 20px; height: 20px; margin: 4px 0 0; flex: 0 0 auto; accent-color: var(--green); }
-  .dl-row { margin-top: 14px; text-align: center; }
-  .dl-btn { font-size: 1.05rem; padding: 12px 26px; }
-  .dl-btn[aria-disabled="true"] { background: #B7C3CE; color: #fff; cursor: not-allowed; }
+  h1, h2, h3 { line-height: 1.35; margin: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
   [hidden] { display: none !important; }
-  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 16px 30px; }
+
+  /* ── الشريط العلوي ── */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(15, 44, 76, .96); backdrop-filter: blur(8px); }
+  .nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.1rem; }
+  .brand img { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 9px; }
+
+  /* تطبيق العون: التثبيت والرمز والمزامنة */
+  .app-note { display: flex; gap: 14px; align-items: center; background: #eaf4fd; border: 1px solid #cfe2f6; border-radius: 18px;
+              padding: 16px 18px; margin: 0 auto 22px; max-width: 880px; }
+  .app-note img { width: 64px; height: 64px; border-radius: 15px; flex: 0 0 auto; box-shadow: var(--shadow-sm); }
+  .app-note p { margin: 0; color: var(--navy); font-weight: 700; }
+  .app-note small { display: block; color: var(--muted); font-weight: 400; font-size: .93rem; }
+  .asteps { display: grid; grid-template-columns: 1fr; gap: 14px; counter-reset: a; }
+  .astep { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; position: relative; }
+  .astep h3 { display: flex; align-items: center; gap: 10px; font-size: 1.08rem; color: var(--navy); margin-bottom: 10px; }
+  .astep h3::before { counter-increment: a; content: counter(a); width: 32px; height: 32px; border-radius: 50%; background: var(--green);
+                      color: #fff; display: grid; place-items: center; font-size: .95rem; flex: 0 0 auto; }
+  .astep ol { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 6px; color: var(--text); font-size: .96rem; }
+  .astep ol li::marker { color: var(--muted); }
+  .astep b { color: var(--navy); }
+  .path { display: inline; background: #eef3f7; border-radius: 6px; padding: 0 6px; font-weight: 700; color: var(--navy); }
+  .nav-links { display: flex; gap: 22px; margin-inline-start: auto; }
+  .nav-links a { color: #cfe0f2; text-decoration: none; font-size: .95rem; font-weight: 700; }
+  .nav-links a:hover { color: #fff; }
+  .nav .btn { padding: 8px 16px; font-size: .95rem; }
+
+  /* ── الأزرار ── */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 800;
+         border-radius: 14px; padding: 13px 24px; font-size: 1.05rem; border: 0; cursor: pointer; font-family: inherit;
+         transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 22px; height: 22px; flex: 0 0 auto; }
+  .btn-dl { background: var(--green); color: #fff; box-shadow: 0 10px 24px rgba(35, 160, 101, .35); }
+  .btn-dl:hover { background: var(--green2); }
+  .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 10px 24px rgba(37, 211, 102, .3); }
+  .btn-ghost { background: rgba(255, 255, 255, .1); color: #fff; border: 1.5px solid rgba(255, 255, 255, .35); }
+
+  /* ── الواجهة الأولى ── */
+  .hero { position: relative; overflow: hidden; color: #fff;
+          background: radial-gradient(1200px 600px at 85% -10%, #2a5f95 0%, transparent 60%),
+                      linear-gradient(160deg, #0f2c4c 0%, #123a63 55%, #0f2c4c 100%); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 34px; padding-top: 44px; padding-bottom: 120px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(245, 197, 66, .16); color: var(--gold);
+          border: 1px solid rgba(245, 197, 66, .45); border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: .95rem; }
+  .hero h1 { font-size: clamp(1.85rem, 4.6vw, 2.7rem); font-weight: 800; margin: 16px 0 14px; letter-spacing: -.3px; }
+  .hero h1 em { font-style: normal; color: #7fd3a8; }
+  .hero .lead { color: #cfe0f2; font-size: clamp(1.02rem, 2.3vw, 1.2rem); margin: 0 0 24px; max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { color: #a9c3dd; font-size: .9rem; margin-top: 14px; }
+  .devices { position: relative; min-height: 260px; }
+  .laptop { position: relative; background: #0b1f36; border-radius: 16px 16px 6px 6px; padding: 10px 10px 14px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .12); }
+  .laptop img { border-radius: 8px; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .laptop::after { content: ""; position: absolute; left: -6%; right: -6%; bottom: -14px; height: 14px; border-radius: 0 0 18px 18px;
+                   background: linear-gradient(#c9d4df, #93a3b4); }
+  .phone { position: absolute; left: -2%; bottom: -46px; width: 30%; max-width: 190px; background: #0b1f36; border-radius: 26px;
+           padding: 8px; box-shadow: 0 24px 50px rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .16); }
+  .phone img { border-radius: 19px; width: 100%; height: auto; }
+  .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; }
+
+  /* ── شريط الثقة ── */
+  .trust { margin-top: -54px; position: relative; z-index: 2; }
+  .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; background: var(--card); border-radius: var(--radius);
+                box-shadow: var(--shadow); padding: 16px; }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: .95rem; }
+  .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: 0 0 auto; background: var(--sky); color: var(--blue); }
+  .ico svg { width: 23px; height: 23px; }
+
+  /* ── الأقسام ── */
+  section.block { padding: 70px 0 10px; }
+  .kicker { color: var(--green); font-weight: 800; font-size: .95rem; letter-spacing: .3px; }
+  .title { font-size: clamp(1.5rem, 3.6vw, 2.2rem); font-weight: 800; color: var(--navy); margin: 6px 0 10px; }
+  .sub { color: var(--muted); max-width: 680px; margin: 0 0 30px; }
+  .center { text-align: center; }
+  .center .sub { margin-inline: auto; }
+
+  /* قبل / بعد */
+  .ba { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .ba-card { border-radius: var(--radius); padding: 24px; }
+  .ba-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
+  .ba-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ba-card li { display: flex; gap: 10px; align-items: flex-start; }
+  .ba-card li::before { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+                        font-weight: 800; font-size: .8rem; margin-top: 4px; }
+  .ba-old { background: #fff4f2; border: 1px solid #f6d7d1; }
+  .ba-old h3 { color: #b4412f; }
+  .ba-old li::before { content: "✕"; background: #f8d9d3; color: #b4412f; }
+  .ba-new { background: #effaf4; border: 1px solid #cdebd9; }
+  .ba-new h3 { color: var(--green2); }
+  .ba-new li::before { content: "✓"; background: var(--green); color: #fff; }
+
+  /* المزايا */
+  .grid3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm);
+          transition: transform .2s ease, box-shadow .2s ease; }
+  .feat:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .feat h3 { font-size: 1.1rem; color: var(--navy); margin: 14px 0 6px; }
+  .feat p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .ico.g { background: #e5f6ed; color: var(--green); }
+  .ico.y { background: #fdf4d8; color: #b98a06; }
+  .ico.r { background: #fdeceb; color: #c2473a; }
+  .ico.p { background: #efeafd; color: #6b4fd0; }
+
+  /* جولة في الأقسام */
+  .tabs { display: flex; justify-content: center; gap: 8px; margin: 0 auto 22px; background: #e6edf4; padding: 6px; border-radius: 16px; width: max-content; max-width: 100%; }
+  .tabs button { font-family: inherit; font-size: 1rem; font-weight: 800; border: 0; border-radius: 12px; padding: 10px 22px; cursor: pointer;
+                 background: transparent; color: var(--navy); }
+  .tabs button[aria-selected="true"] { background: var(--navy); color: #fff; box-shadow: var(--shadow-sm); }
+  .mods { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .mod { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .mod .em { font-size: 1.6rem; line-height: 1; width: 46px; height: 46px; border-radius: 13px; background: var(--sky); display: grid; place-items: center; flex: 0 0 auto; }
+  .mod h3 { font-size: 1.02rem; color: var(--navy); margin: 0 0 2px; }
+  .mod p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.7; }
+  .ease { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .ease span { background: #e5f6ed; color: var(--green2); border-radius: 999px; padding: 5px 14px; font-weight: 800; font-size: .9rem; }
+  .more { margin-top: 26px; display: grid; gap: 14px; grid-template-columns: 1fr; }
+  .more > div { border-radius: 18px; padding: 20px 22px; }
+  .more .acts { background: #fff8e6; border: 1px solid #f3e2b0; }
+  .more .acts h3 { color: #8a6500; }
+  .more .grow { background: linear-gradient(135deg, #0f2c4c, #1b4c7c); color: #dbe7f3; }
+  .more .grow h3 { color: #fff; }
+  .more h3 { font-size: 1.12rem; margin-bottom: 6px; }
+  .more p { margin: 0 0 12px; }
+  .more .btn { padding: 10px 18px; font-size: .98rem; }
+
+  /* الخطوات */
+  .steps { display: grid; grid-template-columns: 1fr; gap: 16px; counter-reset: s; }
+  .step { position: relative; background: var(--card); border-radius: var(--radius); padding: 24px 22px 22px; border: 1px solid var(--line); }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -16px; inset-inline-start: 22px; width: 38px; height: 38px;
+                  border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .step h3 { font-size: 1.08rem; color: var(--navy); margin: 8px 0 4px; }
+  .step p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+  /* العرض */
+  .show { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; margin-bottom: 56px; }
+  .show .txt h3 { font-size: clamp(1.25rem, 2.8vw, 1.6rem); color: var(--navy); margin-bottom: 8px; }
+  .show .txt p { color: var(--muted); margin: 0 0 10px; }
+  .show ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .show li { display: flex; gap: 8px; font-weight: 700; }
+  .show li::before { content: "✓"; color: var(--green); font-weight: 800; }
+  .frame { background: #fff; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); overflow: hidden; }
+  .frame .bar { height: 26px; background: #eef2f6; display: flex; align-items: center; gap: 6px; padding: 0 10px; direction: ltr; }
+  .frame .bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfd8e2; }
+  .frame img { width: 100%; height: auto; }
+  .paper { background: #fff; border-radius: 10px; box-shadow: var(--shadow); padding: 12px; transform: rotate(-1.5deg); border: 1px solid var(--line);
+           width: 100%; max-width: 520px; margin-inline: auto; }
+  .phones { display: flex; justify-content: center; gap: 14px; }
+  .phones .phone { position: static; width: 46%; max-width: 230px; }
+  .phones .phone:nth-child(2) { margin-top: 36px; }
+
+  /* الفيديو */
+  .video-box { max-width: 380px; margin: 0 auto; }
+  .video-box video { width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #0a2140; box-shadow: var(--shadow); }
+
+  /* الخصوصية */
+  .privacy { background: var(--navy); color: #dbe7f3; border-radius: 24px; padding: 30px 22px; display: grid; gap: 18px; }
+  .privacy h2 { color: #fff; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  .privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .privacy li { position: relative; padding-inline-start: 30px; }          /* نصّ عاديّ: الروابط داخل السطر (لا flex) */
+  .privacy li::before { content: "🔒"; position: absolute; inset-inline-start: 0; top: 0; }
+  .privacy a { color: #9ed0ff; }
+  .privacy code { background: rgba(255, 255, 255, .12); border-radius: 6px; padding: 1px 6px; direction: ltr; unicode-bidi: isolate; }
+
+  /* الأسئلة */
+  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; box-shadow: var(--shadow-sm); }
+  .faq summary { cursor: pointer; list-style: none; font-weight: 800; color: var(--navy); padding: 16px 0; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--blue); transition: transform .2s ease; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 16px; color: var(--muted); }
+
+  /* التحميل */
+  .dl { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); padding: 28px 20px; border: 1px solid var(--line); max-width: 880px; margin: 0 auto; }
+  .dl .head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .dl .head .ico { width: 54px; height: 54px; border-radius: 16px; }
+  .dl .head h2 { color: var(--navy); font-size: clamp(1.35rem, 3vw, 1.8rem); }
+  .terms { margin: 0 0 18px; padding-inline-start: 1.2em; display: grid; gap: 8px; }
+  .terms li::marker { color: var(--green); }
+  .consent { display: flex; align-items: flex-start; gap: 12px; background: #f3f8fc; border: 1.5px solid var(--line); border-radius: 14px;
+             padding: 14px 16px; font-weight: 700; cursor: pointer; }
+  .consent input { width: 22px; height: 22px; margin: 5px 0 0; flex: 0 0 auto; accent-color: var(--green); }
+  .dl-row { margin-top: 18px; text-align: center; }
+  .dl-btn { font-size: 1.12rem; padding: 15px 30px; }
+  .dl-btn[aria-disabled="true"] { background: #b9c5d1; color: #fff; box-shadow: none; cursor: not-allowed; transform: none; }
+  .dl-meta { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+
+  /* التواصل */
+  .contact { background: linear-gradient(135deg, #0f2c4c, #1b4c7c); color: #fff; border-radius: 24px; padding: 34px 22px; text-align: center; }
+  .contact h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); }
+  .contact p { color: #cfe0f2; margin: 8px auto 22px; max-width: 560px; }
+  .contact .cta { justify-content: center; }
+  .contact .num { display: block; margin-top: 16px; color: #cfe0f2; font-weight: 700; }
+  .contact .num a { color: #fff; text-decoration: none; }
+
+  /* الفرنسية */
+  .fr { direction: ltr; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px 22px; }
+  .fr h2 { color: var(--navy); font-size: 1.35rem; margin: 18px 0 8px; }
+  .fr h2:first-of-type { margin-top: 6px; }
+  .fr ul { padding-inline-start: 1.2em; }
+  .fr .terms { margin-bottom: 16px; }
+  .lang { display: inline-block; font-size: .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
+  .fr code { background: #eef3f7; border-radius: 4px; padding: 1px 5px; }
+
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 40px 16px 90px; }
+  footer a { color: var(--muted); }
+
+  .wa-float { position: fixed; bottom: 18px; left: 18px; width: 60px; height: 60px; border-radius: 50%; background: var(--wa);
+              box-shadow: 0 10px 26px rgba(0, 0, 0, .28); display: flex; align-items: center; justify-content: center; z-index: 60; }
+  .wa-float svg { width: 34px; height: 34px; }
+
+  /* ظهور تدريجي (لا يخفي شيئًا إن لم يعمل JS) */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* ── الشاشات الأعرض ── */
+  @media (max-width: 899px) { .nav-links { display: none; } .nav .btn { margin-inline-start: auto; } }
+  @media (min-width: 640px) {
+    .trust-grid { grid-template-columns: repeat(4, 1fr); padding: 20px 24px; }
+    .grid3 { grid-template-columns: repeat(2, 1fr); }
+    .ba { grid-template-columns: 1fr 1fr; }
+    .mods { grid-template-columns: repeat(2, 1fr); }
+    .more { grid-template-columns: 1fr 1fr; }
+    .asteps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1000px) { .mods { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) {
+    .hero .wrap { grid-template-columns: 1.02fr 1.1fr; align-items: center; padding-top: 70px; padding-bottom: 150px; }
+    .grid3 { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .show { grid-template-columns: 1fr 1.35fr; gap: 48px; }
+    .show.flip .txt { order: 2; }
+    .privacy { grid-template-columns: .9fr 1.4fr; align-items: center; padding: 40px; }
+    .dl { padding: 38px 44px; }
+    .phone { left: -6%; }
+  }
 </style>
 </head>
 <body>
 <script>
-  // ←←← رقم واتساب: اكتبه هنا بالصيغة الدولية، بلا «+» وبلا 0 في البداية. مثال: "2126XXXXXXXX"
-  //     ما دام فارغًا، تبقى أزرار واتساب مخفية ويظهر زرّ البريد وحده.
-  const WHATSAPP_NUMBER = "";
-  const WHATSAPP_TEXT = "السلام عليكم، بغيت نجرّب برنامج GestionEau 30 يوم فابور";
+  document.documentElement.classList.add("js");
+  // رقم واتساب بالصيغة الدولية (بلا «+»)
+  const WHATSAPP_NUMBER = "212648794200";
+  const WHATSAPP_TEXT = "السلام عليكم، بغيت نجرّب برنامج دواري 30 يوم فابور";
 </script>
 
-<header>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7FB8E8" d="M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2c0,-3.32 -2.67,-7.25 -8,-11.8z"/><path fill="#FFFFFF" fill-opacity=".6" d="M8.6,13.9c0.35,0 0.65,0.28 0.68,0.63 0.18,1.9 1.55,2.9 3.08,2.9 0.38,0 0.69,0.31 0.69,0.69s-0.31,0.69 -0.69,0.69c-2.2,0 -4.15,-1.55 -4.44,-4.15 -0.04,-0.41 0.27,-0.76 0.68,-0.76z"/></svg>
-  <h1>برنامج تسيير جمعيات الماء الصالح للشرب</h1>
-  <p>GestionEau — Logiciel de gestion des associations d'eau potable</p>
-  <div class="offer">جرّبوه 30 يومًا مجانًا</div>
-  <div class="cta">
-    <a class="btn btn-dl" href="#download">⬇ تحميل البرنامج</a>
-    <a class="btn btn-wa wa-link" href="#" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-      راسلونا على واتساب</a>
-    <a class="btn btn-mail" href="mailto:aboud.abid33@gmail.com?subject=GestionEau%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%2030%20%D9%8A%D9%88%D9%85%D9%8B%D8%A7">✉ اطلبوا التجربة بالبريد</a>
+<nav class="nav" aria-label="القائمة">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="media/icons/program.webp" width="38" height="38" alt="">
+      دواري
+    </a>
+    <div class="nav-links">
+      <a href="#features">المزايا</a>
+      <a href="#tour">الأقسام</a>
+      <a href="#app">تطبيق العون</a>
+      <a href="#screens">من البرنامج</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="#contact">التواصل</a>
+    </div>
+    <a class="btn btn-dl" href="#download">⬇ جرّبوه مجانًا</a>
   </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="pill">★ جرّبوه 30 يومًا مجانًا</span>
+      <h1>سيّروا جمعية الماء<br><em>بلا دفاتر ولا حسابات يدوية</em></h1>
+      <p class="lead">برنامج حاسوب لمكتب الجمعية، وتطبيق هاتف للعون في الميدان: يُدخل العون المؤشر، فتُحسب الفاتورة بالأشطر وحدها، ويصل الوصل المنخرطَ على واتساب.</p>
+      <div class="cta">
+        <a class="btn btn-dl" href="#download">⬇ حمّلوا البرنامج مجانًا</a>
+        <a class="btn btn-wa wa-link" href="#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+          تحدّثوا معنا</a>
+      </div>
+      <p class="hero-note">ويندوز + أندرويد · عربي وفرنسي · يعمل بلا إنترنت في الميدان</p>
+    </div>
+    <div class="devices" aria-hidden="true">
+      <div class="laptop"><img src="media/shots/d_consumption.webp" width="1600" height="1000" alt="" fetchpriority="high"></div>
+      <div class="phone"><img src="media/shots/p_home.webp" width="560" height="1171" alt=""></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5f8fb" d="M0,58 C240,96 480,22 720,40 C960,58 1200,88 1440,46 L1440,90 L0,90 Z"/></svg>
 </header>
 
 <main>
-  <section class="video" id="video" hidden>
-    <h2>شاهدوا البرنامج في دقيقة</h2>
-    <video controls playsinline preload="none" poster="media/poster.jpg">
-      <source src="media/gestioneau.mp4" type="video/mp4">
-    </video>
+  <div class="wrap trust">
+    <div class="trust-grid">
+      <div class="trust-item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>حاسوب + هاتف</div>
+      <div class="trust-item"><span class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg></span>يعمل بلا إنترنت</div>
+      <div class="trust-item"><span class="ico y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h7M7.5 5v2c0 4-2 7-4.5 8M5 10c1.5 2.5 4 4 6 4.5"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg></span>عربي وفرنسي</div>
+      <div class="trust-item"><span class="ico p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>بياناتكم عندكم</div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">لماذا دواري</div>
+        <h2 class="title">من الدفتر إلى التسيير الواضح</h2>
+        <p class="sub">كل ما تقوم به الجمعية كل شهر، في مكان واحد، وبالحساب الصحيح.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-card ba-old reveal">
+          <h3>اليوم، بلا برنامج</h3>
+          <ul>
+            <li>المؤشرات في دفتر، ثم تُنقل وتُحسب يدويًّا.</li>
+            <li>أخطاء في الأشطر والمبالغ، وشكايات المنخرطين.</li>
+            <li>الديون والمتأخّرون تُعرف بعد فوات الأوان.</li>
+            <li>التقرير المالي يأخذ أيامًا قبل الجمع العام.</li>
+          </ul>
+        </div>
+        <div class="ba-card ba-new reveal">
+          <h3>مع دواري</h3>
+          <ul>
+            <li>العون يُدخل المؤشر في الهاتف، أمام العدّاد.</li>
+            <li>الفاتورة تُحسب بالأشطر وحدها، وتُطبع جاهزة.</li>
+            <li>الوصل يصل المنخرط على واتساب أو يُطبع فورًا.</li>
+            <li>الديون والتقارير والإحصائيات في ضغطة واحدة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>ما يقدّمه لجمعيتكم</h2>
-    <ul class="checks">
-      <li>العون يُدخل مؤشر العدّاد في الهاتف، والفاتورة تُحسب بالأشطر وحدها.</li>
-      <li>وصل الأداء يصل المنخرط على واتساب فورًا، أو يُطبع في عين المكان.</li>
-      <li>المكتب يتوصّل بالأداءات، والمتأخّرين، والإنذارات المطبوعة.</li>
-      <li>التقارير المالية والإحصائيات وعقود الاشتراك.</li>
-      <li>يعمل في الميدان حتى بدون إنترنت.</li>
-    </ul>
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">المزايا</div>
+        <h2 class="title">كل ما تحتاجه جمعية الماء</h2>
+        <p class="sub">مصمَّم لجمعيات توزيع الماء الصالح للشرب في المغرب، بلغتها وطريقة عملها.</p>
+      </div>
+      <div class="grid3">
+        <div class="feat reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M8 15h8"/></svg></span>
+          <h3>قراءة العدّادات</h3><p>جولة العون في الهاتف بترتيب الدواوير، مع رمز QR على العدّاد وتنبيه عند استهلاك غير عادي.</p></div>
+        <div class="feat reveal"><span class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>
+          <h3>فوترة بالأشطر</h3><p>الأشطر أو الثمن الموحّد والإتاوة الثابتة، وفاتورة A6 بشعار الجمعية ورمز QR.</p></div>
+        <div class="feat reveal"><span class="ico y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <h3>الأداءات والوصولات</h3><p>قبض في المكتب أو في الميدان، ووصل مطبوع أو على واتساب، وصندوق اليوم لكل عون.</p></div>
+        <div class="feat reveal"><span class="ico r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+          <h3>المتأخّرون والإنذارات</h3><p>قائمة الديون بعدد الأشهر، وإنذارات مطبوعة جاهزة، ومتابعة المخالفات.</p></div>
+        <div class="feat reveal"><span class="ico p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>تقارير وإحصائيات</h3><p>التقرير المالي والمداخيل والمصاريف، وتتبّع الاستهلاك والضياع في الشبكة، والمرافق العمومية.</p></div>
+        <div class="feat reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span>
+          <h3>نسخ احتياطية تلقائية</h3><p>على الحاسوب والفلاشة وGoogle Drive الجمعية، مع كل إغلاق — فلا تضيع البيانات.</p></div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>ما هو البرنامج</h2>
-    <p>منتج واحد لجمعيات توزيع الماء الصالح للشرب: <strong>برنامج حاسوب</strong> لمكتب الجمعية (ويندوز)،
-      و<strong>تطبيق هاتف</strong> (أندرويد) للأعوان في الميدان. كل جمعية تُدخل هويتها مرّة واحدة عند
-      التثبيت: اسمها وشعارها.</p>
-    <ul>
-      <li>المنخرطون والعدّادات وقراءة المؤشرات والفوترة.</li>
-      <li>الأداءات والوصولات، والإنذارات، والتقارير والإحصائيات.</li>
-      <li>نسخ احتياطية تلقائية على الحاسوب وعلى فلاشة USB.</li>
-      <li>تبادل البيانات بين الحاسوب والهاتف عبر الفلاشة، أو عبر Google Drive باختيار الجمعية.</li>
-    </ul>
+  <section class="block" id="tour">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">جولة في الأقسام</div>
+        <h2 class="title">كل قسم، وما يفعله لكم</h2>
+        <p class="sub">برنامج المكتب على الحاسوب، وتطبيق العون على الهاتف — يعملان معًا.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="الأقسام">
+        <button role="tab" id="t-pc" aria-selected="true" aria-controls="p-pc">💻 الحاسوب</button>
+        <button role="tab" id="t-ph" aria-selected="false" aria-controls="p-ph">📱 الهاتف</button>
+      </div>
+
+      <div id="p-pc" role="tabpanel" aria-labelledby="t-pc">
+        <div class="mods">
+          <div class="mod"><span class="em">🏠</span><div><h3>الرئيسية</h3><p>كشف حساب المنخرط ببحث تلقائي بالاسم أو رقم العدّاد. تسجيل دفعة وطباعة الكشف بضغطة.</p></div></div>
+          <div class="mod"><span class="em">👥</span><div><h3>المنخرطون</h3><p>بحث ذكي بالاسم أو البطاقة أو الهاتف أو العنوان. إضافة عدّاد، والعقد مطبوعًا أو على واتساب.</p></div></div>
+          <div class="mod"><span class="em">🔢</span><div><h3>العدّادات</h3><p>كل عدّاد بدواره وترتيبه في الجولة. الانخراط، والاستبدال، ونقل الملكية.</p></div></div>
+          <div class="mod"><span class="em">📝</span><div><h3>تسجيل القراءات</h3><p>السنة كلّها في جدول واحد. القراءات تصل من هاتف العون أو تُكتب في المكتب.</p></div></div>
+          <div class="mod"><span class="em">📊</span><div><h3>الاستهلاك</h3><p>مبيان شهري، وعدّادات الشبكة والضياع، والمرافق العمومية، وتنبيهات الاستهلاك غير العادي.</p></div></div>
+          <div class="mod"><span class="em">🧾</span><div><h3>الفواتير</h3><p>تُحسب بالأشطر وحدها. A6 أو A5 بآخر أجل ورمز QR، وطباعة الشهر كلّه دفعة واحدة.</p></div></div>
+          <div class="mod"><span class="em">💳</span><div><h3>دفعات الفواتير</h3><p>كل دفعة بمن قبضها: المكتب أو العون. الوصل يُطبع أو يُعدَّل، والمجموع أمامكم.</p></div></div>
+          <div class="mod"><span class="em">📤</span><div><h3>المصاريف</h3><p>تسجيل كل مصروف بنوعه، وتصفّح الفترة، وطباعة القائمة.</p></div></div>
+          <div class="mod"><span class="em">➕</span><div><h3>المداخيل الإضافية</h3><p>المداخيل الأخرى، والانخراطات وأقساطها، والمخالفات.</p></div></div>
+          <div class="mod"><span class="em">🤝</span><div><h3>التسليمات المالية</h3><p>المحصَّل والمسلَّم والرصيد في الصندوق، بوصل لكل تسليم.</p></div></div>
+          <div class="mod"><span class="em">📈</span><div><h3>التقارير والإحصائيات</h3><p>الديون بعدد الأشهر، والتقرير المالي، والمداخيل الشهرية — جاهزة للجمع العام.</p></div></div>
+          <div class="mod"><span class="em">🗂️</span><div><h3>الوثائق والمطبوعات</h3><p>محضر الاجتماع، والإشهاد بالتوصل، والعقود، وطلب السلعة، وملصقات QR للعدّادات.</p></div></div>
+          <div class="mod"><span class="em">🔄</span><div><h3>المزامنة</h3><p>عمل الهواتف يصل من Drive أو الفلاشة، مع بلاغات الميدان ورسائل إلى الهواتف.</p></div></div>
+          <div class="mod"><span class="em">⚙️</span><div><h3>الإعدادات</h3><p>بيانات الجمعية ومكتبها، والأعوان، والدواوير، والأشطر، والذعيرة، والنسخ الاحتياطية.</p></div></div>
+        </div>
+        <div class="ease"><span>بحث ذكي في كل قائمة</span><span>طباعة بضغطة</span><span>نسخة احتياطية عند الخروج</span><span>🔔 تنبيه بكل جديد</span></div>
+      </div>
+
+      <div id="p-ph" role="tabpanel" aria-labelledby="t-ph" hidden>
+        <div class="mods">
+          <div class="mod"><span class="em">🔍</span><div><h3>كشف الحساب</h3><p>بحث عن المنخرط ورصيده. تحديد الأشهر ثم القبض.</p></div></div>
+          <div class="mod"><span class="em">💧</span><div><h3>قراءة العدّادات</h3><p>الجولة بالدواوير مع المؤشر السابق. مسح رمز QR، وحفظ تلقائي.</p></div></div>
+          <div class="mod"><span class="em">💰</span><div><h3>الاستخلاص</h3><p>القبض أثناء الجولة، والوصل مطبوعًا أو على واتساب.</p></div></div>
+          <div class="mod"><span class="em">📊</span><div><h3>تتبّع الاستهلاك</h3><p>مبيان حسب الشهر والسنة والعنوان.</p></div></div>
+          <div class="mod"><span class="em">🔔</span><div><h3>الإنذارات</h3><p>المتأخّرون عن الأداء، وإنذارهم على واتساب.</p></div></div>
+          <div class="mod"><span class="em">👥</span><div><h3>المنخرطون</h3><p>الأسماء والهواتف والعناوين والعدّادات، وطلب انخراط جديد للمكتب.</p></div></div>
+          <div class="mod"><span class="em">🧾</span><div><h3>الفواتير</h3><p>معاينة الفاتورة، ثم طباعتها أو إرسالها.</p></div></div>
+          <div class="mod"><span class="em">📤</span><div><h3>المصاريف</h3><p>تسجيل مصاريف الماء وتصفّحها.</p></div></div>
+          <div class="mod"><span class="em">⚠️</span><div><h3>البلاغات</h3><p>تسرّب، عدّاد معطّل، ربط غير قانوني — يصل المكتب.</p></div></div>
+          <div class="mod"><span class="em">🧮</span><div><h3>صندوق اليوم</h3><p>ما قُبض وما قُرئ اليوم.</p></div></div>
+          <div class="mod"><span class="em">📈</span><div><h3>التقارير</h3><p>تقارير الجمعية الشهرية للرئيس.</p></div></div>
+          <div class="mod"><span class="em">🔄</span><div><h3>المزامنة</h3><p>زرّ واحد، عبر Drive أو الفلاشة.</p></div></div>
+        </div>
+        <div class="ease"><span>يعمل بلا إنترنت</span><span>دخول برمز سرّي</span><span>بطاقات كبيرة واضحة</span><span>خطّ كبير عند الحاجة</span></div>
+      </div>
+
+      <div class="more">
+        <div class="acts reveal">
+          <h3>🕌 أنشطة أخرى للجمعية</h3>
+          <p>المسجد (الاشتراكات والتبرعات والمصاريف)، ومياه السقي، وكراء المستلزمات — أقسام تُفعَّل حسب حاجة الجمعية، على الحاسوب والهاتف.</p>
+        </div>
+        <div class="grow reveal">
+          <h3>🛠️ برنامج قابل للتطوير</h3>
+          <p>لجمعيتكم نشاط آخر؟ نطوّر البرنامج ليسيّره، كيفما كان.</p>
+          <a class="btn btn-wa wa-link" href="#contact">أخبرونا بحاجتكم</a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="download">
-    <h2>تحميل البرنامج</h2>
-    <p><strong>قبل التحميل، اقرؤوا ما يلي:</strong></p>
-    <ul class="terms">
-      <li>بيانات الجمعية تبقى على حاسوبها وهواتف أعوانها.</li>
-      <li><strong>ربط حساب Google إلزامي:</strong> يُطلب عند أوّل تشغيل، ويمكن تأجيله 3 أيام، ثم يتوقّف البرنامج حتى الربط.
-        الحساب نفسه يُستعمل لمزامنة الهواتف عبر Google Drive.</li>
-      <li><strong>عند الاتصال بالإنترنت، يرسل البرنامج وتطبيق الهاتف إلى المطوّر سطرًا قصيرًا فيه:</strong> اسم الجمعية، ورقم التفعيل،
-        والإصدار، وتاريخ التثبيت وآخر استعمال، وحال التجربة أو التفعيل، وعدد المنخرطين والعدّادات، وبصمة مشفّرة للجهاز،
-        و<strong>بريد حساب Google المربوط</strong>.</li>
-      <li><strong>لا يُرسَل شيء من بيانات المنخرطين:</strong> لا أسماء، ولا هواتف، ولا مبالغ.</li>
-      <li><strong>الغرض:</strong> معرفة الجمعيات المستعملة للبرنامج، والتواصل معها لتقديم الإرشادات والمساعدة وأخبار التحديثات.
-        لا تُباع هذه البيانات ولا تُعطى لأحد.</li>
-    </ul>
-    <label class="consent"><input type="checkbox" class="dl-agree">
-      <span>قرأتُ ما سبق و<a href="privacy.html">سياسة الخصوصية</a>، وأوافق.</span></label>
-    <div class="dl-row"><a class="btn btn-dl dl-btn" href="#" aria-disabled="true" data-label="⬇ تحميل البرنامج">⬇ تحميل البرنامج</a></div>
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">كيف يعمل</div>
+        <h2 class="title">جاهز في ثلاث خطوات</h2>
+        <p class="sub">بلا تكوين معقّد: البرنامج يرافقكم من أوّل تشغيل.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>ثبّتوا البرنامج</h3><p>حمّلوه من هذه الصفحة وثبّتوه على حاسوب المكتب، ثم أدخلوا اسم الجمعية وشعارها.</p></div>
+        <div class="step reveal"><h3>أدخلوا المنخرطين</h3><p>المنخرطون والعدّادات والدواوير والأشطر — مرّة واحدة، ثم يكفي التحديث.</p></div>
+        <div class="step reveal"><h3>العون في الميدان</h3><p>التطبيق يأتي مع البرنامج: يُثبَّت على هاتف العون، فيقرأ ويقبض، ويعود عمله إلى المكتب. <a href="#app">الطريقة ←</a></p></div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>بياناتكم تبقى عندكم</h2>
-    <ul>
-      <li>بيانات الجمعية تبقى على حاسوبها وهواتف أعوانها. لا يملك المطوّر خادمًا لها، ولا يصله منها إلا سطر الاستعمال
-        المبيَّن في «<a href="#download">تحميل البرنامج</a>».</li>
-      <li>ربط حساب Google إلزامي، ويكون بحساب الجمعية نفسها. يرى البرنامج في Drive <strong>الملفات التي أنشأها هو
-        وحدها</strong> (النسخ الاحتياطية وملفات الهاتف)، بصلاحية <code>drive.file</code>، ولا يرى أي ملف آخر.</li>
-      <li>يمكن سحب هذا الإذن في أي وقت من <a href="https://myaccount.google.com/permissions">إعدادات حساب Google</a>.</li>
-    </ul>
-    <p class="note">التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+  <section class="block" id="app">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">تطبيق العون</div>
+        <h2 class="title">من التثبيت إلى المزامنة</h2>
+        <p class="sub">مرّة واحدة لكل هاتف، ثم زرّ واحد كل يوم.</p>
+      </div>
+      <div class="app-note reveal">
+        <img src="media/icons/app.webp" width="64" height="64" alt="أيقونة تطبيق الهاتف">
+        <p>التطبيق لا يُحمَّل من هذه الصفحة: يأتي مع البرنامج.
+          <small>بعد ربط حساب Google، يضعه البرنامج في مجلد الجمعية على Google Drive، وعلى الفلاشة مع كل خروج.</small></p>
+      </div>
+      <div class="asteps">
+        <div class="astep reveal">
+          <h3>ثبّتوا التطبيق على هاتف العون</h3>
+          <ol>
+            <li>انقلوا ملف التطبيق إلى الهاتف: من Drive الجمعية، أو الفلاشة، أو بالكابل، أو واتساب.</li>
+            <li>افتحوه واضغطوا «تثبيت».</li>
+            <li>إن طلب الهاتف، اسمحوا «بتثبيت التطبيقات من هذا المصدر».</li>
+          </ol>
+        </div>
+        <div class="astep reveal">
+          <h3>ولّدوا رمز العون في البرنامج</h3>
+          <ol>
+            <li><span class="path">الإعدادات ← البيانات التنظيمية ← الأعوان</span></li>
+            <li>اكتبوا اسم العون، ثم «🔑 توليد رمز».</li>
+            <li>رمز من ستة أرقام يظهر مرّة واحدة: أعطوه للعون.</li>
+            <li>رمز ضاع؟ «تغيير الرمز» في بطاقة العون.</li>
+          </ol>
+        </div>
+        <div class="astep reveal">
+          <h3>أوّل فتح للتطبيق</h3>
+          <ol>
+            <li>ينشئ العون كلمة مروره.</li>
+            <li>«المزامنة»: يربط حساب Google نفسه الذي في الحاسوب، أو يختار الفلاشة.</li>
+            <li>تصل نسخة المكتب: المنخرطون والعدّادات والفواتير.</li>
+            <li>يكتب رمزه، فيظهر «مرحبًا — هذا الهاتف: اسم العون»، ثم الرئيسية.</li>
+          </ol>
+        </div>
+        <div class="astep reveal">
+          <h3>المزامنة كل يوم</h3>
+          <ol>
+            <li>زرّ «🔄 المزامنة» في الهاتف: يرسل القراءات والدفعات، ويستقبل الجديد.</li>
+            <li>في الحاسوب يصل عمل الهاتف وحده من Drive، والجديد يذهب إلى الهواتف كل 5 دقائق.</li>
+            <li>بلا إنترنت: الفلاشة تكفي.</li>
+            <li>نسخة جديدة من التطبيق؟ يظهر في الهاتف «تحديث متاح».</li>
+          </ol>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>التواصل</h2>
-    <p>للاستفسار أو طلب التجربة المجانية (30 يومًا): <a href="mailto:aboud.abid33@gmail.com">aboud.abid33@gmail.com</a></p>
-    <p class="wa-line" hidden>أو على واتساب: <a class="wa-link wa-number" href="#" dir="ltr"></a></p>
+  <section class="block" id="screens">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">من داخل البرنامج</div>
+        <h2 class="title">واضح وسهل، بالعربية</h2>
+        <p class="sub">الصور من جمعية تجريبية — كل الأسماء والأرقام فيها للعرض.</p>
+      </div>
+
+      <div class="show reveal">
+        <div class="txt">
+          <h3>القراءات الشهرية في جدول واحد</h3>
+          <p>كل عدّاد وكل شهر أمامكم، بترتيب جولة العون.</p>
+          <ul><li>تصل من هاتف العون أو تُدخل في المكتب</li><li>الدواوير والمرافق العمومية وعدّادات الشبكة</li><li>طباعة جدول الجولة للعون</li></ul>
+        </div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="media/shots/d_readings.webp" width="1600" height="1000" alt="جدول تسجيل القراءات" loading="lazy"></div>
+      </div>
+
+      <div class="show flip reveal">
+        <div class="txt">
+          <h3>فاتورة جاهزة للطباعة</h3>
+          <p>بالأشطر والإتاوة الثابتة، باسم الجمعية وشعارها، بالعربية والفرنسية.</p>
+          <ul><li>مقاس A6 الصغير أو A5</li><li>آخر أجل للأداء ورمز QR</li><li>طباعة فواتير الشهر كلّها دفعة واحدة</li></ul>
+        </div>
+        <div class="paper"><img src="media/shots/d_invoice.webp" width="1100" height="691" alt="فاتورة ماء مطبوعة" loading="lazy"></div>
+      </div>
+
+      <div class="show reveal">
+        <div class="txt">
+          <h3>تطبيق العون على الهاتف</h3>
+          <p>القراءة والقبض في الميدان، حتى بلا إنترنت — ثم مزامنة مع المكتب.</p>
+          <ul><li>جولة القراءة بالدواوير</li><li>كشف حساب المنخرط قبل القبض</li><li>وصل مطبوع أو على واتساب</li></ul>
+        </div>
+        <div class="phones">
+          <div class="phone"><img src="media/shots/p_round.webp" width="560" height="1171" alt="جولة القراءة في الهاتف" loading="lazy"></div>
+          <div class="phone"><img src="media/shots/p_account.webp" width="560" height="1171" alt="كشف حساب منخرط في الهاتف" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="show flip reveal">
+        <div class="txt">
+          <h3>الديون والتقارير في ضغطة</h3>
+          <p>من يؤدّي ومن تأخّر، وكم، ومنذ كم شهر.</p>
+          <ul><li>قائمة المتأخّرين والإنذارات</li><li>التقرير المالي والمداخيل الشهرية</li><li>تتبّع الاستهلاك والضياع</li></ul>
+        </div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="media/shots/d_debts.webp" width="1600" height="1000" alt="قائمة الديون" loading="lazy"></div>
+      </div>
+    </div>
   </section>
 
-  <section class="fr" lang="fr" dir="ltr">
-    <span class="lang">Français</span>
-    <h2>Présentation</h2>
-    <p>GestionEau est un logiciel de gestion destiné aux associations de distribution d'eau potable :
-      un <strong>programme de bureau</strong> (Windows) pour le bureau de l'association et une
-      <strong>application mobile</strong> (Android) pour les agents sur le terrain : abonnés, compteurs,
-      relevés, facturation, paiements et reçus, avertissements, rapports et sauvegardes.
-      <strong>Essai gratuit de 30 jours.</strong></p>
-    <h2>Télécharger le logiciel</h2>
-    <p><strong>Avant de télécharger, lisez ce qui suit :</strong></p>
-    <ul class="terms">
-      <li>Les données de l'association restent sur son ordinateur et les téléphones de ses agents.</li>
-      <li><strong>La liaison d'un compte Google est obligatoire :</strong> elle est demandée au premier lancement et peut être
-        reportée de 3 jours ; ensuite, le logiciel s'arrête jusqu'à la liaison. Le même compte sert à synchroniser les
-        téléphones via Google Drive.</li>
-      <li><strong>Lorsqu'ils sont connectés à Internet, le logiciel et l'application mobile envoient au développeur une courte
-        ligne contenant :</strong> le nom de l'association, le numéro d'activation, la version, la date d'installation et de
-        dernière utilisation, l'état (essai ou activé), le nombre d'abonnés et de compteurs, une empreinte chiffrée de
-        l'appareil et <strong>l'adresse e-mail du compte Google lié</strong>.</li>
-      <li><strong>Aucune donnée des abonnés n'est envoyée :</strong> ni noms, ni téléphones, ni montants.</li>
-      <li><strong>Finalité :</strong> connaître les associations qui utilisent le logiciel et les contacter pour les guider,
-        les aider et les informer des mises à jour. Ces données ne sont ni vendues ni transmises à quiconque.</li>
-    </ul>
-    <label class="consent"><input type="checkbox" class="dl-agree">
-      <span>J'ai lu ce qui précède et la <a href="privacy.html">politique de confidentialité</a>, et j'accepte.</span></label>
-    <div class="dl-row"><a class="btn btn-dl dl-btn" href="#" aria-disabled="true" data-label="⬇ Télécharger le logiciel">⬇ Télécharger le logiciel</a></div>
+  <section class="block" id="video" hidden>
+    <div class="wrap center">
+      <div class="kicker">فيديو</div>
+      <h2 class="title">شاهدوا البرنامج في دقائق</h2>
+      <div class="video-box"><video controls playsinline preload="none" poster="media/poster.jpg"><source src="media/gestioneau.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
 
-    <h2>Vos données restent chez vous</h2>
-    <ul>
-      <li>Les données de l'association restent sur son ordinateur et les téléphones de ses agents. Le développeur
-        n'exploite aucun serveur pour elles et n'en reçoit que la ligne d'utilisation décrite ci-dessus.</li>
-      <li>La liaison d'un compte Google est obligatoire et utilise le compte Google de l'association.
-        L'application n'accède qu'aux <strong>fichiers qu'elle a elle-même créés</strong> (sauvegardes et
-        fichiers du téléphone), avec la portée <code>drive.file</code>.</li>
-      <li>L'accès peut être révoqué à tout moment depuis les
-        <a href="https://myaccount.google.com/permissions">paramètres du compte Google</a>.</li>
-    </ul>
-    <p>Détails : <a href="privacy.html">politique de confidentialité</a>.
-      Contact : <a href="mailto:aboud.abid33@gmail.com">aboud.abid33@gmail.com</a></p>
+  <section class="block">
+    <div class="wrap">
+      <div class="privacy reveal">
+        <div><div class="kicker" style="color:#7fd3a8">الخصوصية</div><h2>بياناتكم تبقى عندكم</h2></div>
+        <ul>
+          <li>بيانات الجمعية تبقى على حاسوبها وهواتف أعوانها. لا يملك المطوّر خادمًا لها، ولا يصله منها إلا سطر الاستعمال المبيَّن في «<a href="#download">تحميل البرنامج</a>».</li>
+          <li>ربط حساب Google إلزامي، ويكون بحساب الجمعية نفسها. يرى البرنامج في Drive الملفات التي أنشأها هو وحدها (النسخ الاحتياطية وملفات الهاتف)، بصلاحية <code>drive.file</code>، ولا يرى أي ملف آخر.</li>
+          <li>يمكن سحب هذا الإذن في أي وقت من <a href="https://myaccount.google.com/permissions">إعدادات حساب Google</a>. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="kicker">أسئلة شائعة</div>
+        <h2 class="title">قبل أن تبدؤوا</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>هل يلزم الإنترنت؟</summary>
+          <p>لا للعمل اليومي: البرنامج والتطبيق يعملان بلا إنترنت، والعون يقرأ ويقبض في الميدان بلا تغطية. الإنترنت يلزم لربط حساب Google عند البداية، ولمزامنة الهاتف عبر Drive — ويمكن نقل البيانات بالفلاشة بدلها.</p></details>
+        <details class="reveal"><summary>ماذا بعد 30 يومًا من التجربة؟</summary>
+          <p>اتصلوا بنا على واتساب أو بالبريد لتفعيل البرنامج لجمعيتكم. كل ما أدخلتموه في التجربة يبقى كما هو.</p></details>
+        <details class="reveal"><summary>ما الذي يلزم لاستعماله؟</summary>
+          <p>حاسوب بنظام ويندوز لمكتب الجمعية، وهاتف أندرويد (7 أو أحدث) لكل عون. الطابعة العادية تكفي للفواتير، ويمكن للعون طباعة الوصل على طابعة صغيرة.</p></details>
+        <details class="reveal"><summary>من أين أحصل على تطبيق الهاتف؟</summary>
+          <p>يأتي مع البرنامج، فلا يُحمَّل منفصلًا: يضعه البرنامج في مجلد الجمعية على Google Drive وعلى الفلاشة، فتنقلونه إلى هاتف العون وتثبّتونه. الخطوات في «<a href="#app">تطبيق العون</a>».</p></details>
+        <details class="reveal"><summary>هل يعمل تطبيق الهاتف بلا الحاسوب؟</summary>
+          <p>يأخذ التطبيق بيانات المنخرطين من البرنامج على الحاسوب («نسخة المكتب»)، ثم يعمل وحده في الميدان، وما يسجّله العون يعود إلى الحاسوب عند المزامنة.</p></details>
+        <details class="reveal"><summary>أين تُحفظ البيانات؟ وماذا لو تعطّل الحاسوب؟</summary>
+          <p>على حاسوب الجمعية وهواتف أعوانها، مع نسخ احتياطية تلقائية على الحاسوب والفلاشة وGoogle Drive الجمعية. إن تعطّل الحاسوب تُستعاد آخر نسخة على حاسوب جديد.</p></details>
+        <details class="reveal"><summary>هل يمكن تعدّد الأعوان؟</summary>
+          <p>نعم: لكل عون رمزه وهاتفه، ويرى المكتب ما قبضه كل عون وصندوق يومه.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="download">
+    <div class="wrap">
+      <div class="dl">
+        <div class="head"><img src="media/icons/program.webp" width="58" height="58" alt="أيقونة البرنامج" style="border-radius:14px;box-shadow:var(--shadow-sm)">
+          <div><h2>تحميل البرنامج</h2><div class="dl-meta">30 يومًا مجانًا · ويندوز · تطبيق الهاتف معه</div></div></div>
+        <p><strong>قبل التحميل، اقرؤوا ما يلي:</strong></p>
+        <ul class="terms">
+          <li>بيانات الجمعية تبقى على حاسوبها وهواتف أعوانها.</li>
+          <li><strong>ربط حساب Google إلزامي:</strong> يُطلب عند أوّل تشغيل، ويمكن تأجيله 3 أيام، ثم يتوقّف البرنامج حتى الربط.
+            الحساب نفسه يُستعمل لمزامنة الهواتف عبر Google Drive.</li>
+          <li><strong>عند الاتصال بالإنترنت، يرسل البرنامج وتطبيق الهاتف إلى المطوّر سطرًا قصيرًا فيه:</strong> اسم الجمعية، ورقم التفعيل،
+            والإصدار، وتاريخ التثبيت وآخر استعمال، وحال التجربة أو التفعيل، وعدد المنخرطين والعدّادات، وبصمة مشفّرة للجهاز،
+            و<strong>بريد حساب Google المربوط</strong>.</li>
+          <li><strong>لا يُرسَل شيء من بيانات المنخرطين:</strong> لا أسماء، ولا هواتف، ولا مبالغ.</li>
+          <li><strong>الغرض:</strong> معرفة الجمعيات المستعملة للبرنامج، والتواصل معها لتقديم الإرشادات والمساعدة وأخبار التحديثات.
+            لا تُباع هذه البيانات ولا تُعطى لأحد.</li>
+        </ul>
+        <label class="consent"><input type="checkbox" class="dl-agree">
+          <span>قرأتُ ما سبق و<a href="privacy.html">سياسة الخصوصية</a>، وأوافق.</span></label>
+        <div class="dl-row"><a class="btn btn-dl dl-btn" href="#download" aria-disabled="true" data-label="⬇ تحميل البرنامج">⬇ تحميل البرنامج</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>لديكم سؤال؟ نحن هنا</h2>
+        <p>للاستفسار، أو المساعدة في التثبيت، أو تفعيل البرنامج بعد التجربة.</p>
+        <div class="cta">
+          <a class="btn btn-wa wa-link" href="#contact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            راسلونا على واتساب</a>
+          <a class="btn btn-ghost" href="mailto:aboud.abid33@gmail.com?subject=Douari">✉ البريد</a>
+        </div>
+        <span class="num">واتساب: <a class="wa-link wa-number ltr" href="#contact">+212 6 48 79 42 00</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="fr" lang="fr" dir="ltr">
+        <span class="lang">Français</span>
+        <h2>Présentation</h2>
+        <p><strong>Douari</strong> (GestionEau) est un logiciel de gestion destiné aux associations de distribution d'eau potable :
+          un <strong>programme de bureau</strong> (Windows) pour le bureau de l'association et une
+          <strong>application mobile</strong> (Android) pour les agents sur le terrain : abonnés, compteurs,
+          relevés, facturation, paiements et reçus, avertissements, rapports et sauvegardes.
+          <strong>Essai gratuit de 30 jours.</strong></p>
+        <p>Autres activités de l'association, activables selon le besoin : mosquée (cotisations, dons, dépenses), eau
+          d'irrigation et location de matériel. <strong>Le logiciel est évolutif</strong> : nous l'adaptons à toute autre
+          activité de votre association.</p>
+        <h2>L'application mobile</h2>
+        <p>Elle est fournie avec le logiciel (pas de téléchargement séparé) : après la liaison Google, le logiciel la dépose
+          dans le dossier de l'association sur Google Drive et, à chaque fermeture, sur la clé USB. Installez-la sur le
+          téléphone de l'agent, générez son code dans <em>Paramètres → Données organisationnelles → Agents</em> (six chiffres,
+          affichés une seule fois), puis, à la première ouverture, l'agent crée son mot de passe, se synchronise avec le même
+          compte Google (ou la clé USB) et saisit son code. Ensuite, un seul bouton « Synchronisation » chaque jour.</p>
+        <h2>Télécharger le logiciel</h2>
+        <p><strong>Avant de télécharger, lisez ce qui suit :</strong></p>
+        <ul class="terms">
+          <li>Les données de l'association restent sur son ordinateur et les téléphones de ses agents.</li>
+          <li><strong>La liaison d'un compte Google est obligatoire :</strong> elle est demandée au premier lancement et peut être
+            reportée de 3 jours ; ensuite, le logiciel s'arrête jusqu'à la liaison. Le même compte sert à synchroniser les
+            téléphones via Google Drive.</li>
+          <li><strong>Lorsqu'ils sont connectés à Internet, le logiciel et l'application mobile envoient au développeur une courte
+            ligne contenant :</strong> le nom de l'association, le numéro d'activation, la version, la date d'installation et de
+            dernière utilisation, l'état (essai ou activé), le nombre d'abonnés et de compteurs, une empreinte chiffrée de
+            l'appareil et <strong>l'adresse e-mail du compte Google lié</strong>.</li>
+          <li><strong>Aucune donnée des abonnés n'est envoyée :</strong> ni noms, ni téléphones, ni montants.</li>
+          <li><strong>Finalité :</strong> connaître les associations qui utilisent le logiciel et les contacter pour les guider,
+            les aider et les informer des mises à jour. Ces données ne sont ni vendues ni transmises à quiconque.</li>
+        </ul>
+        <label class="consent"><input type="checkbox" class="dl-agree">
+          <span>J'ai lu ce qui précède et la <a href="privacy.html">politique de confidentialité</a>, et j'accepte.</span></label>
+        <div class="dl-row"><a class="btn btn-dl dl-btn" href="#download" aria-disabled="true" data-label="⬇ Télécharger le logiciel">⬇ Télécharger le logiciel</a></div>
+        <h2>Vos données restent chez vous</h2>
+        <ul>
+          <li>Les données de l'association restent sur son ordinateur et les téléphones de ses agents. Le développeur
+            n'exploite aucun serveur pour elles et n'en reçoit que la ligne d'utilisation décrite ci-dessus.</li>
+          <li>La liaison d'un compte Google est obligatoire et utilise le compte Google de l'association.
+            L'application n'accède qu'aux <strong>fichiers qu'elle a elle-même créés</strong> (sauvegardes et
+            fichiers du téléphone), avec la portée <code>drive.file</code>.</li>
+          <li>L'accès peut être révoqué à tout moment depuis les
+            <a href="https://myaccount.google.com/permissions">paramètres du compte Google</a>.</li>
+        </ul>
+        <p>Détails : <a href="privacy.html">politique de confidentialité</a>. Contact :
+          <a href="mailto:aboud.abid33@gmail.com">aboud.abid33@gmail.com</a> · WhatsApp
+          <a class="wa-link" href="#contact">+212 6 48 79 42 00</a></p>
+      </div>
+    </div>
   </section>
 </main>
 
-<a class="wa-float wa-link" href="#" aria-label="واتساب" hidden>
+<footer>
+  دواري — للماء الصالح للشرب · GestionEau ·
+  <a href="privacy.html">سياسة الخصوصية · Politique de confidentialité</a>
+</footer>
+
+<a class="wa-float wa-link" href="#contact" aria-label="واتساب">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
 </a>
 
-<footer>GestionEau · <a href="privacy.html">سياسة الخصوصية · Politique de confidentialité</a></footer>
-
 <script>
-  // واتساب: يظهر فقط حين يُكتب الرقم أعلاه
+  // واتساب: كل الروابط بالرقم والنصّ
   const num = (WHATSAPP_NUMBER || "").replace(/\D/g, "");
   if (num.length >= 9) {
     const href = "https://wa.me/" + num + "?text=" + encodeURIComponent(WHATSAPP_TEXT);
-    document.querySelectorAll(".wa-link").forEach((a) => { a.href = href; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
-    document.querySelectorAll(".wa-number").forEach((a) => { a.textContent = "+" + num; });
-    document.querySelectorAll(".wa-line").forEach((p) => { p.hidden = false; });
+    document.querySelectorAll(".wa-link").forEach((a) => { a.href = href; a.target = "_blank"; a.rel = "noopener"; });
   }
+
   // 5.3.7 — التحميل بعد الموافقة: الزرّ معطَّل حتى تُعلَّم الخانة. الرابط من update.json (آخر إصدار لكل الجمعيات)،
   // فيتحدّث وحده مع كل نشر؛ وإن تعذّرت قراءته ⇒ صفحة آخر إصدار في GitHub.
   let dlUrl = "https://github.com/abid327/gestioneau/releases/latest";
@@ -255,6 +780,24 @@
   fetch("media/gestioneau.mp4", { method: "HEAD" })
     .then((r) => { if (r.ok) document.getElementById("video").hidden = false; })
     .catch(() => {});
+
+  // جولة في الأقسام: الحاسوب / الهاتف
+  const tabs = [...document.querySelectorAll('#tour [role="tab"]')];
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+  }));
+
+  // ظهور تدريجي عند التمرير
+  const els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => io.observe(el));
+  } else { els.forEach((el) => el.classList.add("in")); }
 </script>
 </body>
 </html>
